@@ -16,14 +16,15 @@ sudo ./tools/install_ubuntu_vnc_packages.sh
 # restore .gitkeep in .local that may be deleted when the volume is created.
 git restore .local/var/cache/.gitkeep .local/tmp/.gitkeep
 
-./tools/install_act.sh
-
 # error: GitHub API rate limit exceeded error may occur.
 # In such cases, processing continues. In the future, we will make it possible to pass tokens.
 uv self update || true
 
 vp upgrade
 vp install --frozen-lockfile
+
+gh extension install nektos/gh-act --force
+gh act --version
 
 # Enable immediate testing of the addon under development from the system Blender
 for blender_version in \
